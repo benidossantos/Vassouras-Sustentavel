@@ -1,0 +1,2 @@
+﻿codigo_pev;nome;tipo;endereco;codigo_bairro;latitude;longitude;raio_metros;horario_funcionamento;telefone;responsavel;modo_validacao;status;descricao
+EXEMPLO-PEV-001;PEV Praça Barão de Campo Belo;PEV;Praça Barão de Campo Belo, s/n;EXEMPLO-CENTRO;'-22.4039;'-43.6626;100;Seg a sex, 8h às 17h;2424710000;Secretaria de Meio Ambiente;FUNCIONARIO;ATIVO;
