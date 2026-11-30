@@ -1,0 +1,23 @@
+# Perfil de testes: valores fictícios exclusivos para testes automatizados.
+spring:
+  mail:
+    host: localhost
+    port: 1025
+app:
+  jwt:
+    segredo: segredo-de-teste-com-mais-de-32-caracteres-123456
+  cripto:
+    chave-cpf: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+    chave-hash: chave-hash-de-teste-com-mais-de-32-caracteres
+  mail:
+    habilitado: false
+  demo:
+    habilitado: false
+  uploads:
+    diretorio: ./target/test-uploads
+  backup:
+    diretorio: ./target/test-backups
+logging:
+  level:
+    root: WARN
+    br.vassouras: INFO

@@ -1,0 +1,74 @@
+# Vassouras Sustentável - ambiente completo local
+# Uso: copie .env.example para .env, gere os segredos e execute: docker compose up -d --build
+name: vassouras-sustentavel
+
+services:
+  db:
+    image: postgres:16.10-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-vassouras}
+      POSTGRES_USER: ${DB_USER:-vassouras}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT_HOST:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-vassouras} -d ${DB_NAME:-vassouras}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "8025:8025"   # interface web para ler os e-mails de confirmação e recuperação
+      - "1025:1025"
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-vassouras}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-vassouras}
+      DB_USER: ${DB_USER:-vassouras}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
+      CPF_ENCRYPTION_KEY: ${CPF_ENCRYPTION_KEY:?Defina CPF_ENCRYPTION_KEY no arquivo .env}
+      CPF_HASH_KEY: ${CPF_HASH_KEY:?Defina CPF_HASH_KEY no arquivo .env}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      MAIL_ENABLED: ${MAIL_ENABLED:-true}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
+      MAIL_FROM: ${MAIL_FROM:-nao-responda@vassouras-sustentavel.local}
+      DEMO_DATA: ${DEMO_DATA:-true}
+    volumes:
+      - uploads:/data/uploads
+      - backups:/data/backups
+    ports:
+      - "${BACKEND_PORT_HOST:-8080}:8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT_HOST:-3000}:80"
+
+volumes:
+  pgdata:
+  uploads:
+  backups:

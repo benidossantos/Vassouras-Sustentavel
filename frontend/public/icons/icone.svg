@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vassouras Sustentável">
+  <rect width="64" height="64" rx="14" fill="#0d5b3f"/>
+  <path d="M32 10c10 6 15 14 15 23 0 9-6.7 15-15 15s-15-6-15-15c0-9 5-17 15-23z" fill="#3d9a6a"/>
+  <path d="M32 14v34" stroke="#e3f1e6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 26l-7-5M32 34l8-6M32 41l-6-4" stroke="#e3f1e6" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M13 50a21 21 0 0 0 13 6" fill="none" stroke="#e9a63c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 53l3 3-4 2" fill="none" stroke="#e9a63c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 50a21 21 0 0 1-13 6" fill="none" stroke="#e9a63c" stroke-width="3" stroke-linecap="round"/>
+</svg>

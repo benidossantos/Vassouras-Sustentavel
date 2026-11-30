@@ -1,0 +1,30 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Build
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/dev-dist/
+frontend/coverage/
+
+# Dados locais
+backend/data/
+data/
+*.dump
+*.log
+
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Pacote de entrega
+*.zip
