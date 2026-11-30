@@ -24,8 +24,8 @@ services:
     image: axllent/mailpit:v1.27
     restart: unless-stopped
     ports:
-      - "8025:8025"   # interface web para ler os e-mails de confirmação e recuperação
-      - "1025:1025"
+      - "${MAIL_UI_PORT_HOST:-8025}:8025"   # interface web para ler os e-mails de confirmação e recuperação
+      - "${MAIL_SMTP_PORT_HOST:-1025}:1025"
 
   backend:
     build: ./backend

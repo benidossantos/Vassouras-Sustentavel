@@ -18,6 +18,106 @@ A plataforma atende dois públicos:
 
 ---
 
+## 🚀 Início rápido: rodar o sistema em 5 passos
+
+Você só precisa de dois programas: **Git** e **Docker Desktop**. Não é necessário instalar Java, Node.js nem
+PostgreSQL, porque o Docker cuida de tudo.
+
+### Passo 1 – Instale os pré-requisitos (uma única vez)
+
+| Programa | Download | Como conferir |
+|---|---|---|
+| Git | https://git-scm.com/downloads | `git --version` |
+| Docker Desktop | https://www.docker.com/products/docker-desktop/ | `docker --version` |
+
+Depois de instalar o Docker Desktop, **abra o programa e espere aparecer "Engine running"** (ícone da baleia
+na barra de tarefas). Sem isso, nenhum comando `docker` funciona.
+
+### Passo 2 – Baixe o projeto
+
+Abra um terminal (no Windows: menu Iniciar → digite `cmd` ou `PowerShell`) e execute:
+
+```bash
+git clone https://github.com/benidossantos/Vassouras-Sustentavel.git
+cd Vassouras-Sustentavel
+```
+
+> Todos os próximos comandos devem ser executados **dentro desta pasta**.
+
+### Passo 3 – Gere o arquivo de configuração (uma única vez)
+
+Esse comando cria o arquivo `.env` com senhas e chaves aleatórias. Por segurança, ele não vem do GitHub.
+
+**Windows:**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\gerar-env.ps1
+```
+
+**Linux ou macOS:**
+
+```bash
+sh scripts/gerar-env.sh
+```
+
+### Passo 4 – Inicie o sistema
+
+```bash
+docker compose up -d --build
+```
+
+Na primeira vez, o Docker baixa e compila tudo, o que leva de **5 a 10 minutos**. Nas próximas, leva segundos.
+Para saber se terminou, execute:
+
+```bash
+docker compose ps
+```
+
+Aguarde até o serviço `backend` aparecer como **`(healthy)`**.
+
+### Passo 5 – Acesse
+
+| O quê | Endereço |
+|---|---|
+| **Site** | **http://localhost:3000** |
+| Documentação da API (Swagger) | http://localhost:8080/swagger-ui.html |
+| Caixa de e-mails de teste (confirmação de cadastro, recuperação de senha) | http://localhost:8025 |
+
+**Logins de demonstração** (todos com a senha **`Vassouras@2026`**):
+
+| Para ver… | Entre com |
+|---|---|
+| Painel completo da Prefeitura | `admin@demo.vassouras-sustentavel.local` |
+| Validação de entregas | `fiscal@demo.vassouras-sustentavel.local` |
+| Área do cidadão (com pontos e entregas) | `maria@demo.vassouras-sustentavel.local` |
+
+Os demais perfis estão em [Credenciais de demonstração](#credenciais-de-demonstração). Também é possível
+criar sua própria conta em **Cadastre-se**: o link de confirmação chega em http://localhost:8025.
+
+### Parar, reiniciar e começar do zero
+
+| Ação | Comando |
+|---|---|
+| Parar (mantém os dados) | `docker compose down` |
+| Iniciar de novo | `docker compose up -d` |
+| Atualizar após `git pull` | `docker compose up -d --build` |
+| Apagar tudo e recriar os dados de demonstração | `docker compose down -v` e depois `docker compose up -d --build` |
+
+### Problemas comuns
+
+| Sintoma | Solução |
+|---|---|
+| `failed to connect to the docker API` / `Cannot connect to the Docker daemon` | O Docker Desktop não está aberto. Abra-o e aguarde "Engine running". |
+| `Defina DB_PASSWORD no arquivo .env` | O Passo 3 não foi executado. Rode o script `gerar-env`. |
+| `port is already allocated` (portas 3000, 8080, 5432, 8025 ou 1025) | Outro programa usa a porta. No arquivo `.env`, altere a variável correspondente (`FRONTEND_PORT_HOST`, `BACKEND_PORT_HOST`, `DB_PORT_HOST`, `MAIL_UI_PORT_HOST` ou `MAIL_SMTP_PORT_HOST`, ex.: `DB_PORT_HOST=5433`) e rode o Passo 4 de novo. Se mudar a porta do site, ajuste também `FRONTEND_URL` e `CORS_ORIGINS` para a nova porta. |
+| Site abre, mas aparece "Não foi possível conectar ao servidor" | O backend ainda está iniciando. Aguarde `(healthy)` em `docker compose ps`. Para ver o motivo de uma falha: `docker compose logs backend`. |
+| Backend não conecta ao banco depois de recriar o `.env` | O banco foi criado com a senha antiga. Rode `docker compose down -v` e o Passo 4 (os dados de demonstração são recriados). |
+| Câmera ou localização não funcionam no celular | O navegador só libera esses recursos em `localhost` ou HTTPS. No celular, use o campo "digite o código" da tela *Registrar entrega* ou publique com HTTPS. |
+
+> Quer alterar o código e ver as mudanças na hora, sem Docker? Veja [Executar sem Docker](#executar-sem-docker).
+
+---
+
 ## Sumário
 
 1. [Tecnologias](#tecnologias)
