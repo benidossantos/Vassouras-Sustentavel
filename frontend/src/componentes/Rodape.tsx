@@ -19,7 +19,6 @@ export function Rodape() {
             <h3>Serviços</h3>
             <ul>
               <li><Link to="/onde-descartar">Onde descartar?</Link></li>
-              <li><Link to="/mapa">Mapa de pontos de entrega</Link></li>
               <li><Link to="/coleta-seletiva">Dias e horários da coleta</Link></li>
               <li><Link to="/registrar-entrega">Registrar entrega</Link></li>
               <li><Link to="/minha-conta/solicitacoes/nova">Abrir solicitação</Link></li>
