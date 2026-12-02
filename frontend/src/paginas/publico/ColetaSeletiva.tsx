@@ -10,6 +10,11 @@ export default function ColetaSeletiva() {
   const prog = useApi<ProgramacaoPublica[]>('/api/publico/coleta/programacao', { bairroId });
   const comunicados = useApi<Comunicado[]>('/api/publico/coleta/comunicados');
   const porDia = new Map<number, ProgramacaoPublica[]>();
+    // NOVO: todos os dias da semana, com domingo por último, para mostrar também os dias sem coleta
+  const DIAS = Object.keys(DIAS_SEMANA).map(Number).sort((a, b) => (a || 7) - (b || 7));
+  // NOVO: id do dia de hoje, na mesma convenção do DIAS_SEMANA (0 ou 7 para domingo)
+  const hojeJs = new Date().getDay();
+  const idHoje = hojeJs === 0 && !(0 in DIAS_SEMANA) ? 7 : hojeJs;
   (prog.dados ?? []).forEach((p) => porDia.set(p.diaSemana, [...(porDia.get(p.diaSemana) ?? []), p]));
 
   return (
@@ -32,24 +37,43 @@ export default function ColetaSeletiva() {
         {prog.carregando ? <Carregando /> : (prog.dados ?? []).length === 0 ? (
           <Vazio>Não há programação de coleta seletiva cadastrada {bairroId ? 'para este bairro' : 'no momento'}. Utilize os pontos de entrega voluntária.</Vazio>
         ) : (
-          <div className="grade grade-2">
-            {[...porDia.entries()].sort((a, b) => a[0] - b[0]).map(([dia, itens]) => (
-              <section key={dia} className="cartao">
-                <h2 style={{ fontSize: '1.2rem' }}>{DIAS_SEMANA[dia]}</h2>
-                <div className="pilha">
-                  {itens.map((p) => (
-                    <div key={p.id} style={{ borderTop: '1px solid var(--borda)', paddingTop: 10 }}>
-                      <div className="linha-entre"><strong>{p.rota}</strong><Status valor={p.status} /></div>
-                      <div>{p.horaInicio ? `${hora(p.horaInicio)}${p.horaFim ? ` às ${hora(p.horaFim)}` : ''}` : 'Horário não informado'} · {rotulo(p.tipoColeta)}</div>
-                      <div className="texto-suave" style={{ fontSize: '0.9rem' }}>Bairros: {p.bairros.map((b) => b.nome).join(', ')}</div>
-                      <div style={{ fontSize: '0.9rem' }}>Materiais: {p.materiais.map((m) => m.nome).join(', ') || '—'}</div>
-                      {p.observacao && <div className="texto-suave" style={{ fontSize: '0.85rem' }}>{p.observacao}</div>}
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+          <ol className="agenda">
+            {DIAS.map((dia) => {
+              const itens = [...(porDia.get(dia) ?? [])].sort((a, b) => (a.horaInicio ?? '99').localeCompare(b.horaInicio ?? '99'));
+              const ehHoje = dia === idHoje;
+              return (
+                <li key={dia} className={`agenda-dia${ehHoje ? ' agenda-hoje' : ''}${itens.length === 0 ? ' agenda-vazio' : ''}`}>
+                  <div className="agenda-data">
+                    <span className="agenda-abrev">{DIAS_SEMANA[dia].slice(0, 3)}</span>
+                    <span className="agenda-nome">{DIAS_SEMANA[dia]}</span>
+                    {ehHoje && <span className="selo">Hoje</span>}
+                  </div>
+                  <div className="agenda-eventos">
+                    {itens.length === 0 ? (
+                      <p className="agenda-sem-coleta">Sem coleta seletiva</p>
+                    ) : itens.map((p) => (
+                      <article key={p.id} className="agenda-evento">
+                        <div className="agenda-hora">
+                          {p.horaInicio ? hora(p.horaInicio) : 'A definir'}
+                          {p.horaInicio && p.horaFim && <small>até {hora(p.horaFim)}</small>}
+                        </div>
+                        <div className="agenda-info">
+                          <div className="linha-entre"><strong>{p.rota}</strong><Status valor={p.status} /></div>
+                          <div className="texto-suave" style={{ fontSize: '0.9rem' }}>
+                            {rotulo(p.tipoColeta)} · {p.bairros.map((b) => b.nome).join(', ')}
+                          </div>
+                          <div className="agenda-materiais">
+                            {p.materiais.length === 0 ? '—' : p.materiais.map((m) => <span key={m.id} className="selo selo-neutro">{m.nome}</span>)}
+                          </div>
+                          {p.observacao && <div className="texto-suave" style={{ fontSize: '0.85rem' }}>{p.observacao}</div>}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         )}
         <div className="cartao" style={{ marginTop: 28 }}>
           <h3>Dicas para a coleta</h3>

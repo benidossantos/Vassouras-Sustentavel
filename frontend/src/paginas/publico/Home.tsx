@@ -47,26 +47,7 @@ export default function Home() {
         <span className="credito-foto">Foto: PedroBDoprattsen / Wikimedia Commons (CC BY-SA 4.0)</span>
       </section>
 
-      {/* 4. Acesso rápido */}
-      <section className="acesso-rapido" aria-label="Acesso rápido">
-        <div className="container grade grade-3">
-          {[
-            { to: '/onde-descartar', t: 'Onde descartar?', d: 'Pesquise o material e veja os locais que oficialmente o recebem.', i: <IconeBusca /> },
-            { to: '/mapa', t: 'Mapa de pontos', d: 'Pontos de entrega, horários, materiais aceitos e situação.', i: <IconeMapa /> },
-            { to: '/coleta-seletiva', t: 'Coleta seletiva', d: 'Dias, horários e materiais recolhidos no seu bairro.', i: <IconeCaminhao /> },
-            { to: '/registrar-entrega', t: 'Registrar entrega', d: 'Leia o QR Code do ponto e registre o que você entregou.', i: <IconeQr /> },
-            { to: '/recompensas', t: 'Pontos e recompensas', d: 'Veja como pontuar e o que pode ser resgatado.', i: <IconeEstrela /> },
-            { to: '/minha-conta/solicitacoes/nova', t: 'Solicitações', d: 'Informe descarte irregular, problemas ou sugira novos pontos.', i: <IconeMegafone /> },
-          ].map((c) => (
-            <Link key={c.to} to={c.to} className="cartao">
-              <span className="icone-circulo">{c.i}</span>
-              <span><h3>{c.t}</h3><span className="texto-suave">{c.d}</span></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Como funciona */}
+      {/* 4. Como funciona */}
       <section className="secao" id="como-funciona">
         <div className="container faixa-foto">
           <div>
@@ -88,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Benefícios e recompensas */}
+      {/* 5. Benefícios e recompensas */}
       <section className="secao secao-escura" id="beneficios">
         <div className="container">
           <div className="secao-cabecalho">
@@ -112,120 +93,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. Mapa e pontos de entrega */}
-      <section className="secao secao-clara" id="mapa">
-        <div className="container">
-          <div className="linha-entre" style={{ alignItems: 'flex-end', marginBottom: 20 }}>
-            <div className="secao-cabecalho" style={{ marginBottom: 0 }}>
-              <span className="sobretitulo">Pontos de entrega</span>
-              <h2>Encontre o ponto mais próximo</h2>
-              <p className="texto-suave">Consulte endereços, horários, materiais aceitos e a situação de funcionamento de cada local. Não é preciso ter cadastro.</p>
-            </div>
-            <Link to="/mapa" className="botao botao-secundario">Abrir mapa completo</Link>
-          </div>
-          <div className="grade grade-4" style={{ marginBottom: 20 }}>
-            <div className="cartao cartao-metrica"><div className="valor">{numero(indicadores.dados?.pontos_ativos)}</div><div className="rotulo">pontos de entrega ativos</div></div>
-            <div className="cartao cartao-metrica"><div className="valor">{numero(indicadores.dados?.materiais)}</div><div className="rotulo">tipos de materiais cadastrados</div></div>
-            <div className="cartao cartao-metrica"><div className="valor">{numero(indicadores.dados?.bairros_com_coleta)}</div><div className="rotulo">bairros com rota de coleta</div></div>
-            <div className="cartao cartao-metrica"><div className="valor">{numero(indicadores.dados?.entregas_aprovadas)}</div><div className="rotulo">entregas validadas</div></div>
-          </div>
-          {pontos.carregando ? <Carregando /> : <MapaPontos pontos={pontos.dados ?? []} />}
-          {ativos.some((p) => p.dadoDemonstracao) && <p className="texto-suave" style={{ fontSize: '0.85rem', marginTop: 8 }}>Pontos marcados como "Demonstração" são fictícios e serão substituídos pelos locais oficiais cadastrados pela Prefeitura.</p>}
-        </div>
-      </section>
 
-      {/* Patrimônio + sustentabilidade */}
-      <section className="secao" id="vassouras">
-        <div className="container">
-          <div className="secao-cabecalho">
-            <span className="sobretitulo">Patrimônio e natureza</span>
-            <h2>Preservar Vassouras é cuidar da história e do meio ambiente</h2>
-            <p className="texto-suave">Conhecida como a Cidade dos Barões, Vassouras guarda um conjunto histórico ligado ao ciclo do café no Vale do Paraíba, com casarões, igrejas, fazendas e áreas verdes. Manter as ruas limpas e destinar corretamente os resíduos protege esse patrimônio e as nascentes da região.</p>
-          </div>
-          <div className="grade grade-4">
-            {[
-              { img: '/images/igreja-matriz.jpg', t: 'Igreja Matriz', d: 'Igreja Matriz de Nossa Senhora da Conceição, marco do centro histórico.', c: 'Halley Pacheco de Oliveira, CC BY-SA 3.0' },
-              { img: '/images/casa-da-hera.jpg', t: 'Museu Casa da Hera', d: 'Casa-museu cercada de jardins e bambuzais, testemunho do século XIX.', c: 'Ministério da Cultura, CC BY 2.0' },
-              { img: '/images/estacao-ferroviaria.jpg', t: 'Estação ferroviária', d: 'A antiga estação lembra a ferrovia que ligou Vassouras ao escoamento do café.', c: 'Filipo Tardim, CC BY-SA 4.0' },
-              { img: '/images/fazenda-cafe.jpg', t: 'Fazendas do café', d: 'Fazendas históricas e paisagens rurais que pedem conservação do solo e da água.', c: 'Angélica C. M. Feijó, CC BY-SA 4.0' },
-            ].map((x) => (
-              <article key={x.t} className="cartao cartao-imagem">
-                <img src={x.img} alt={x.t} loading="lazy" />
-                <div className="corpo">
-                  <h3>{x.t}</h3>
-                  <p className="texto-suave" style={{ margin: 0 }}>{x.d}</p>
-                  <small className="texto-suave" style={{ fontSize: '0.7rem', marginTop: 'auto' }}>Foto: {x.c}</small>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Educação ambiental */}
-      <section className="secao secao-verde" id="educacao">
-        <div className="container">
-          <div className="secao-cabecalho">
-            <span className="sobretitulo">Educação ambiental</span>
-            <h2>Guia rápido de descarte correto</h2>
-            <p className="texto-suave">Orientações para os principais materiais. Clique para ver os pontos que recebem cada um.</p>
-          </div>
-          {materiais.carregando ? <Carregando /> : (
-            <div className="grade grade-3">
-              {(materiais.dados ?? []).slice(0, 9).map((m) => (
-                <article key={m.id} className="cartao">
-                  <span className="selo">{rotulo(m.categoria)}</span>
-                  <h3 style={{ marginTop: 10 }}>{m.nome}</h3>
-                  <p className="texto-suave" style={{ fontSize: '0.92rem' }}>{m.orientacoesDescarte}</p>
-                  <Link to={`/onde-descartar?materialId=${m.id}`}>Onde descartar {m.nome.toLowerCase()}</Link>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 9. Notícias e campanhas */}
-      <section className="secao secao-clara" id="noticias">
-        <div className="container">
-          <div className="linha-entre" style={{ alignItems: 'flex-end', marginBottom: 22 }}>
-            <div className="secao-cabecalho" style={{ marginBottom: 0 }}>
-              <span className="sobretitulo">Notícias, campanhas e iniciativas</span>
-              <h2>Acontece em Vassouras</h2>
-            </div>
-            <Link to="/noticias" className="botao botao-secundario">Todas as notícias</Link>
-          </div>
-          {(campanhas.dados ?? []).filter((c) => c.destaqueHome).slice(0, 1).map((c) => (
-            <article key={c.id} className="cartao faixa-foto" style={{ marginBottom: 24, padding: 0, overflow: 'hidden', gap: 0 }}>
-              <img src={c.imagemUrl || '/images/bambuzal-casa-da-hera.jpg'} alt="" style={{ height: '100%', minHeight: 260, objectFit: 'cover', width: '100%' }} />
-              <div style={{ padding: 28 }}>
-                <span className="selo selo-azul">Campanha</span> <SeloDemo mostrar={c.dadoDemonstracao} />
-                <h3 style={{ fontSize: '1.4rem', marginTop: 10 }}>{c.titulo}</h3>
-                <p className="texto-suave">{c.resumo}</p>
-                <p><strong>{data(c.dataInicio)} a {data(c.dataFim)}</strong>{c.pontosParticipacao > 0 && <> · {c.pontosParticipacao} pontos por participação</>}</p>
-                <Link to={`/campanhas/${c.slug}`} className="botao">Saiba mais e participe</Link>
-              </div>
-            </article>
-          ))}
-          {noticias.carregando ? <Carregando /> : (
-            <div className="grade grade-3">
-              {(noticias.dados?.conteudo ?? []).map((n) => (
-                <article key={n.id} className="cartao cartao-imagem">
-                  <img src={n.imagemUrl || '/images/praca-barao-2.jpg'} alt="" loading="lazy" />
-                  <div className="corpo">
-                    <div className="linha"><span className="selo">{rotulo(n.categoria)}</span><SeloDemo mostrar={n.dadoDemonstracao} /></div>
-                    <h3><Link to={`/noticias/${n.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>{n.titulo}</Link></h3>
-                    <p className="texto-suave" style={{ margin: 0, fontSize: '0.92rem' }}>{n.resumo}</p>
-                    <small className="texto-suave" style={{ marginTop: 'auto' }}>{data(n.publicadoEm)}</small>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 10. Participação cidadã */}
+      {/* 6. Participação cidadã */}
       <section className="secao" id="participacao">
         <div className="container faixa-foto">
           <figure>
@@ -246,6 +115,28 @@ export default function Home() {
               <Link to="/minha-conta/solicitacoes/nova" className="botao">Abrir solicitação</Link>
               <Link to="/campanhas" className="botao botao-secundario">Ver campanhas</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+        {/* 7. CTA*/}
+      <section className="secao secao-verde" id="convite">
+        <div className="container linha" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 24 }}>
+          <div style={{ maxWidth: 640 }}>
+            <span className="sobretitulo">Prefeitura e cidadão</span>
+            <h2>Aqui você também acompanha o que a Prefeitura está fazendo</h2>
+            <p className="texto-suave">
+              Além de saber onde e quando descartar, você vê as campanhas em andamento,
+              lê os comunicados da Prefeitura e acompanha pelo protocolo o que foi feito
+              com as solicitações que enviar.
+            </p>
+            <p className="texto-suave" style={{ fontSize: '0.9rem' }}>
+              Consultar é livre. A conta serve para participar das campanhas e acompanhar suas solicitações.
+            </p>
+          </div>
+          <div className="linha">
+            <Link to="/noticias" className="botao">Ver notícias e campanhas</Link>
+            <Link to="/cadastro" className="botao botao-secundario">Criar conta</Link>
           </div>
         </div>
       </section>

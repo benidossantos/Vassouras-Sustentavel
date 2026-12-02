@@ -37,8 +37,7 @@ export function Cabecalho() {
         </button>
         <nav id="menu-principal" className={`nav ${aberto ? 'aberto' : ''}`} aria-label="Principal" onClick={fechar}>
           <NavLink to="/onde-descartar">Onde descartar?</NavLink>
-          <NavLink to="/mapa">Mapa</NavLink>
-          <NavLink to="/coleta-seletiva">Coleta seletiva</NavLink>
+          <NavLink to="/coleta-seletiva">Agenda Coleta seletiva</NavLink>
           <NavLink to="/recompensas">Recompensas</NavLink>
           <NavLink to="/noticias">Notícias</NavLink>
           <NavLink to="/campanhas">Campanhas</NavLink>
